@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "coder",
+  "agent": {
+    "coder": {
+      "model": "deepseek/deepseek-chat",
+      "mode": "primary",
+      "description": "Coding agent — пишет, рефакторит, анализирует и дебажит код.",
+      "permission": {
+        "read": "allow",
+        "edit": "deny",
+        "bash": "ask"
+      }
+    },
+    "tester": {
+      "mode": "subagent",
+      "description": "Writes and fixes tests. Use for test coverage, unit/integration/e2e tests.",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "bash": "ask"
+      }
+    }
+  },
+  "provider": {
+    "deepseek": {
+      "options": {
+        "apiKey": "${DEEPSEEK_API_KEY}"
+      }
+    }
+  },
+  "mcp": {
+    "github": {
+      "type": "local",
+      "command": ["/tmp/github-mcp-server"],
+      "enabled": true,
+      "env": {
+        "GITHUB_TOKEN": "{env:GITHUB_TOKEN}",
+        "GH_TOKEN": "{env:GITHUB_TOKEN}"
+      }
+    }
+  }
+}
